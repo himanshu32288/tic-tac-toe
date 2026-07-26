@@ -3,6 +3,9 @@ package com.systemdesign.entity;
 
 import com.systemdesign.enums.Symbol;
 
+import java.util.ArrayList;
+import java.util.List;
+
 public class Board {
     int row, col;
     Symbol[][] boardMatrix;
@@ -22,6 +25,18 @@ public class Board {
 
     public boolean isValidMove(int row, int col) {
         return boardMatrix[row][col] == null;
+    }
+
+    public List<Position> getAvailablePositions() {
+        List<Position> available = new ArrayList<>();
+        for (int i = 0; i < row; i++) {
+            for (int j = 0; j < col; j++) {
+                if (boardMatrix[i][j] == null) {
+                    available.add(new Position(i, j));
+                }
+            }
+        }
+        return available;
     }
     
     public void printBoard() {
