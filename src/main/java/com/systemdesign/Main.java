@@ -6,10 +6,6 @@ import com.systemdesign.strategy.concreteStrategy.ComputerStrategy;
 import com.systemdesign.strategy.concreteStrategy.HumanStrategy;
 
 public class Main {
-    public static void main(String[] args) {
-        int row = 3;
-        int col = 3;
-        BoardGame ticTacToe = new TicTacToe(row, col, new HumanStrategy("Alice"), new ComputerStrategy());
-        ticTacToe.startGame();
+    public static void main
     }
 }
