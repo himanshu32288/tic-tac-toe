@@ -1,4 +1,7 @@
-package com.tictactoe;
+package com.tictactoe.entity;
+
+import com.tictactoe.enums.Symbol;
+import com.tictactoe.service.MoveProvider;
 
 /** Binds a symbol to its move-generation strategy. */
 public final class Player {

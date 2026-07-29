@@ -1,4 +1,7 @@
-package com.tictactoe;
+package com.tictactoe.entity;
+
+import com.tictactoe.enums.Symbol;
+import com.tictactoe.service.WinChecker;
 
 import java.util.ArrayList;
 import java.util.Arrays;

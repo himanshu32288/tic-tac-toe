@@ -1,4 +1,8 @@
-package com.tictactoe;
+package com.tictactoe.service;
+
+import com.tictactoe.entity.Board;
+import com.tictactoe.entity.Cell;
+import com.tictactoe.enums.Symbol;
 
 /**
  * Isolated win-detection, decoupled from {@link Board} storage so board

@@ -1,4 +1,11 @@
-package com.tictactoe;
+package com.tictactoe.service.impl;
+
+import com.tictactoe.entity.Board;
+import com.tictactoe.entity.Cell;
+import com.tictactoe.enums.Symbol;
+import com.tictactoe.service.GameEngine;
+import com.tictactoe.service.MoveProvider;
+import com.tictactoe.service.WinChecker;
 
 import java.util.List;
 
@@ -42,7 +49,7 @@ public final class MinimaxAIMoveProvider implements MoveProvider {
     }
 
     private int minimax(Board board, Cell lastMove, Symbol self, Symbol opponent,
-                         boolean maximizing, int alpha, int beta, int depth) {
+                        boolean maximizing, int alpha, int beta, int depth) {
         Symbol justMoved = maximizing ? opponent : self;
         if (winChecker.hasWon(board, lastMove, justMoved)) {
             int sign = justMoved == self ? 1 : -1;

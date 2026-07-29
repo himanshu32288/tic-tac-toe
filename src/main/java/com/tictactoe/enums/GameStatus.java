@@ -1,4 +1,4 @@
-package com.tictactoe;
+package com.tictactoe.enums;
 
 public enum GameStatus {
     IN_PROGRESS, WON, DRAW

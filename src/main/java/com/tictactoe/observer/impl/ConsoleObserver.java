@@ -1,4 +1,9 @@
-package com.tictactoe;
+package com.tictactoe.observer.impl;
+
+import com.tictactoe.enums.GameStatus;
+import com.tictactoe.entity.Move;
+import com.tictactoe.enums.Symbol;
+import com.tictactoe.observer.GameObserver;
 
 public final class ConsoleObserver implements GameObserver {
     @Override

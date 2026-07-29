@@ -1,17 +1,17 @@
-package com.tictactoe;
+package com.tictactoe.service.impl;
+
+import com.tictactoe.entity.Board;
+import com.tictactoe.entity.Cell;
+import com.tictactoe.enums.Symbol;
+import com.tictactoe.service.MoveProvider;
 
 import java.util.Scanner;
 
 /** Reads a move from stdin as "row,col". Retries on bad/occupied input. */
 public final class HumanMoveProvider implements MoveProvider {
-    private final Scanner in;
-
+    private final Scanner scanner;
     public HumanMoveProvider() {
-        this(new Scanner(System.in));
-    }
-
-    public HumanMoveProvider(Scanner in) {
-        this.in = in;
+        this.scanner = new Scanner(System.in);
     }
 
     @Override
@@ -19,7 +19,7 @@ public final class HumanMoveProvider implements MoveProvider {
         while (true) {
             System.out.print("Enter row,col for " + self + ": ");
             try {
-                String[] parts = in.nextLine().split(",");
+                String[] parts = scanner.nextLine().split(",");
                 Cell c = new Cell(Integer.parseInt(parts[0].trim()), Integer.parseInt(parts[1].trim()));
                 if (board.isInBounds(c) && board.isEmpty(c)) {
                     return c;

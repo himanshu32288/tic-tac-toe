@@ -1,4 +1,8 @@
-package com.tictactoe;
+package com.tictactoe.service;
+
+import com.tictactoe.entity.Board;
+import com.tictactoe.entity.Cell;
+import com.tictactoe.enums.Symbol;
 
 /**
  * Strategy interface: decides the next move given the current board state.

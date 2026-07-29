@@ -1,4 +1,12 @@
-package com.tictactoe;
+package com.tictactoe.service;
+
+import com.tictactoe.entity.Move;
+import com.tictactoe.entity.Player;
+import com.tictactoe.entity.Board;
+import com.tictactoe.entity.Cell;
+import com.tictactoe.enums.GameStatus;
+import com.tictactoe.enums.Symbol;
+import com.tictactoe.observer.GameObserver;
 
 import java.util.ArrayDeque;
 import java.util.ArrayList;
@@ -19,10 +27,10 @@ public final class GameEngine {
     private GameStatus status = GameStatus.IN_PROGRESS;
     private Symbol winner;
 
-    public GameEngine(int boardSize, int winLength, Player first, Player second) {
+    public GameEngine(int boardSize, int winLength, List<Player> players) {
         this.board = new Board(boardSize);
         this.winChecker = new WinChecker(winLength);
-        this.turnOrder = new ArrayDeque<>(List.of(first, second));
+        this.turnOrder = new ArrayDeque<>(players);
     }
 
     public void subscribe(GameObserver observer) {
@@ -55,6 +63,7 @@ public final class GameEngine {
         Move move = new Move(cell, current.symbol());
         history.push(move);
         observers.forEach(o -> o.onMove(move));
+        board.print();
 
         if (winChecker.hasWon(board, cell, current.symbol())) {
             status = GameStatus.WON;
@@ -64,7 +73,7 @@ public final class GameEngine {
             status = GameStatus.DRAW;
             observers.forEach(o -> o.onGameOver(status, null));
         } else {
-            turnOrder.addLast(turnOrder.pollFirst());
+           turnOrder.addLast(turnOrder.pollFirst());
         }
     }
 
